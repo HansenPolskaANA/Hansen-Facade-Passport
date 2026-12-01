@@ -1,4 +1,4 @@
-:root{--bg:#f4f5f7;--panel:#ffffff;--line:#e2e5ea;--text:#1d2330;--muted:#6b7280;--accent:#1f6feb;--accent2:#0b4fbf;--sel:#ffb300;
+:root{--bg:#f4f4f2;--panel:#ffffff;--line:#e3e2de;--text:#23252a;--muted:#6b6f75;--accent:#a8492b;--accent2:#843822;--brand:#3a3d42;--olive:#6e7641;--sel:#ffb300;
 --design:#9aa0a6;--prod:#f59e0b;--ready:#14b8a6;--trans:#3b82f6;--inst:#22a55a;
 --ok:#22a55a;--inc:#f59e0b;--pend:#3b82f6;--na:#c4c9d0;--ncr:#dc2626;font-family:"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}
@@ -200,3 +200,39 @@ table.grid select{padding:1px 3px;font-size:11.5px}
 .tag span{color:#cbd5e1}.tag b[style]{color:#93c5fd!important}
 .tag:before{content:"";position:absolute;left:-6px;top:50%;margin-top:-5px;border:5px solid transparent;border-right-color:rgba(17,24,39,.88);border-left:0}
 .asg:hover>*{filter:brightness(.7)}
+
+/* ---- Hansen / Digbeth branding ---- */
+#topbar{border-bottom:3px solid var(--brand)}
+.brand .emblem{width:40px;height:40px;border-radius:4px}
+.wordmark{font-size:17px;letter-spacing:.1px;color:#111;line-height:1.1}
+.wordmark b{font-weight:800}
+.wordmark .appname{font-weight:600;color:var(--accent);margin-left:8px;font-size:15px;border-left:1px solid #cfcac2;padding-left:8px}
+.projthumb{height:44px;width:66px;object-fit:cover;border-radius:4px;flex:none;border:1px solid var(--line)}
+.mode.active{color:var(--accent);border-bottom-color:var(--accent)}
+.kpi.active{border-color:var(--accent);background:#fbf1ec}
+.kpi:hover{border-color:var(--accent);box-shadow:0 1px 4px rgba(168,73,43,.18)}
+.tb.on{background:var(--brand)}
+.tb:hover{background:#f6ece6;color:var(--accent)}
+.btn.on{background:#fbf1ec;border-color:var(--accent);color:var(--accent)}
+.search input:focus{outline:2px solid #f1d5c9;border-color:var(--accent)}
+.userbadge{border:1px solid var(--line);border-radius:7px;padding:3px 9px;cursor:pointer;line-height:1.2;max-width:200px}
+.userbadge:hover{border-color:var(--accent)}
+.ub-n{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ub-r{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.ub-r.h{color:var(--accent)}.ub-r.c{color:var(--olive)}
+body.client [data-del],body.client .gal .th .x{display:none!important}
+#login{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:flex-end;padding-right:7vw}
+.lg-bg{position:absolute;inset:0;background:url(../brand/digbeth_street.jpg) center/cover no-repeat}
+.lg-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,22,.05),rgba(20,20,22,.45))}
+.lg-card{position:relative;width:400px;background:rgba(255,255,255,.97);border-radius:12px;padding:26px 28px;box-shadow:0 20px 60px rgba(0,0,0,.35);border-top:4px solid var(--accent)}
+.lg-brand{display:flex;gap:12px;align-items:center;margin-bottom:16px}.lg-brand img{width:52px;height:52px;border-radius:6px}
+.lg-brand .wordmark{font-size:22px}.lg-app{color:var(--accent);font-weight:700;font-size:15px;letter-spacing:.3px}
+.lg-proj{display:flex;gap:10px;align-items:center;background:#f6f4f1;border-radius:8px;padding:8px;margin-bottom:16px;font-size:12px;line-height:1.4}
+.lg-proj img{width:92px;height:62px;object-fit:cover;border-radius:5px}
+#lgf label{display:block;font-size:12px;color:var(--muted);margin-bottom:10px}
+#lgf input{display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit}
+#lgf input:focus{outline:2px solid #f1d5c9;border-color:var(--accent)}
+.lg-demo{margin-top:14px;font-size:12px}.lg-demo summary{cursor:pointer;color:var(--muted)}
+.lg-demo table{width:100%;border-collapse:collapse;margin:6px 0}.lg-demo td{padding:4px 5px;border-bottom:1px solid #eee}
+.lg-demo tr[data-u]{cursor:pointer}.lg-demo tr[data-u]:hover td{background:#fbf1ec}
+.gallery-strip{display:flex;gap:6px;margin:8px 0}.gallery-strip img{height:90px;border-radius:5px;cursor:zoom-in}

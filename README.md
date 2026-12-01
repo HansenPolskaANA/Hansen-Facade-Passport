@@ -8,11 +8,39 @@ This is a concept demonstrator for **one element** of a Golden Thread process. I
 
 ---
 
+
+## 0. What is new in v4
+- **Sign-in with two views (demo, front-end only):**
+  - **Hansen internal view** – all six display modes, editing of demo statuses and dates, schedule, logistics, production documentation links and settings.
+  - **Client view** – *QA Evidence* and *Fire Strategy* modes only. Records are read-only: no lifecycle editing, no logistics, no internal eDoc links, and attachments cannot be added or removed.
+- **Demo accounts** (also listed on the sign-in screen):
+
+| User | Password | View |
+|---|---|---|
+| hansen.admin | Hansen2026 | Hansen – internal |
+| hansen.qa | Hansen2026 | Hansen – internal |
+| winvic.pm | Digbeth2026 | Client |
+| client.demo | Digbeth2026 | Client |
+
+  This is a demonstration only and gives no real protection. The accounts are defined in the page code, the session lives in the browser, and anyone who has the files can see all the data. A real deployment needs server-side authentication and data access control.
+- **Multi-selection:** Ctrl + click (Cmd + click on Mac) in the model, the schedule or the fire-safety register adds or removes units and fire elements. The multi-selection card offers *Zoom to selection*, *Isolate selection* and *Clear*.
+- **Evidence export (ZIP):** the *Export checklists & photos* button in the multi-selection card, or *Evidence ZIP* in a single unit or element card. Each unit gets its own folder containing:
+  - an HTML evidence record: identification, QA status, NCRs, and the checklists of all its fire-safety elements;
+  - the manufacturing and installation QA reports (PDF) and photographs;
+  - the fire-element checklists and photographs.
+
+  The archive also contains `00_INDEX.html` and `export_manifest.csv`. Evidence files are read from `blobs/`, so the export works offline from `file://`. Units in Design have no evidence.
+- **Production documentation (eDoc):** one link per production stage. It appears in the unit card only in the Hansen view, and only for units that are not in Design. Stage 1 uses the supplied link (`http://10.111.40.189:8083/edoc/load_documentation_file/210531`); the other stages have example IDs (2105xx) that can be changed in ⋯ → *Production documentation links* and are saved in the browser. The link works only inside the Hansen network.
+- **Branding:**
+  - Hansen Group mark taken from the title block of the Hansen drawings.
+  - Digbeth images from *Digbeth Scope Images* on the sign-in screen, in the header and in the help gallery.
+  - Material colours from the Digbeth material palette: red/orange brick and olive PPC profiled aluminium panels.
+
 ## 1. How to run it (PL / EN)
 
-**PL:** Rozpakuj ZIP do dowolnego folderu i otwórz dwuklikiem plik `index.html` w Google Chrome lub Microsoft Edge (aktualna wersja). Nie trzeba instalować ani uruchamiać serwera. Aplikacja działa offline. Model ładuje się w około 3–10 sekund.
+**PL:** Rozpakuj ZIP do dowolnego folderu i otwórz dwuklikiem plik `index.html` w Google Chrome lub Microsoft Edge (aktualna wersja). Nie trzeba instalować ani uruchamiać serwera. Aplikacja działa offline. Model (dwa pliki IFC, 975 unitów) ładuje się w około 5–15 sekund.
 
-**EN:** Unzip the package and double-click `index.html` in a current version of Chrome or Edge. You don't need a server or an installation, and it works offline.
+**EN:** Unzip the package and double-click `index.html` in a current version of Chrome or Edge. You don't need a server or an installation, and it works offline. The model loads in about 5–15 s (two IFC models, 975 units).
 
 - Navigation: left mouse orbits, right mouse pans, the wheel zooms, and a double-click zooms to the selection. Keys 1–6 switch the display modes. F fits the view, I isolates, H hides and Esc deselects.
 - The **?** button in the top bar holds a step-by-step presentation script with direct links (corner panel, RH/RV/Magnelis records and so on).
@@ -23,21 +51,24 @@ This is a concept demonstrator for **one element** of a Golden Thread process. I
 | Folder | Content |
 |---|---|
 | `index.html`, `lib/` | Application (Three.js r170 bundled; no external services) |
-| `data/model.js` | Geometry from the IFC: quantised and gzip-compressed, instanced per IFC representation map |
+| `data/model.js` | Geometry from both IFC models (00001 = Level 01 A, 00002 = Levels 02–08 A): quantised, gzip-compressed, instanced per IFC representation map, with a light proxy level of detail |
 | `data/data.js` | Operational data: panel register, fire-safety register, schedule, QA states and attachments, kept as separate structures |
 | `docs/fire/` | 17 Fire Strategy sheets (one PDF per sheet, P01) |
 | `docs/bay/` | Bay Study 05 drawings (C01) |
 | `docs/qa/` | Ajour QA report split into 9 PDFs, one per QA note (Lancaster 1767). Content is unchanged; only image compression was applied |
 | `docs/templates/` | EXAMPLE checklist templates (RH, RV, Magnelis, site). They contain no results or signatures |
 | `img/` | Photographs extracted from the Ajour report (full size + thumbnails) |
+| `blobs/` | The same evidence files (Ajour PDFs, photos, templates) as script files, so the ZIP export works offline from `file://` |
+| `brand/` | Hansen mark and Digbeth project images |
 
 ## 3. Implemented functionality
-- **3D model from the real IFC** (DC0273-HGL-AA-ZZ-M3-OD-00001.ifc): 126 unitised panels, 733 brackets, 338 cast-in channels, 4 start profiles and 1 cill. There are 1.65 M unique / 4.16 M instanced triangles, with no box substitutes. Each unit is one selectable object made of its IFC components. These components are split into layers: brick-slip, sawtooth cladding, mullions, transoms, other frame members, opening windows, glazing, back pans, vent plenum and pressings.
+- **3D model from the real IFC files** DC0273-HGL-AA-ZZ-M3-OD-00001.ifc (Level 01 A) and -00002.ifc (Levels 02–08 A). They share the same Revit project, the same shared coordinates and no duplicated GUIDs. Together: 975 unitised panels (126 per level on L01–L07, 93 on L08), 3,539 brackets, 1,605 cast-in channels, copings, start profiles and cills; 5.4 M unique / 43.7 M instanced triangles.
+- **Automatic level of detail:** units and brackets near the camera, plus the selected, isolated or exploded unit, use the full IFC geometry. Everything further away uses light proxy boxes built from the IFC items (about 0.7 M triangles for the whole building). The *Display → Geometry detail* setting switches between Auto, Full (heavy) and Light. Each unit is one selectable object made of its IFC components. These components are split into layers: brick-slip, sawtooth cladding, mullions, transoms, other frame members, opening windows, glazing, back pans, vent plenum and pressings.
 - **6 display modes:** Material, Lifecycle Status, Fire Strategy, QA Evidence (units or fire elements), Shipment Forecast and Installation Forecast. There is also an optional *Fire layer overlay* for the other modes.
-- **Fire Strategy layer** generated from the PDF elevations, in the legend colours read from the PDF. Elements are assigned to units by their **brick-slip substructure**, which is hung down below the main frame (L01 substructure ≈118.60–121.95 m; L02 substructure starts ≈122.03 m):
-  - 126 RH50-30/30 horizontal barriers – **exactly one per unit**, at the base of its substructure (118.66 m). The 8 corner panels carry both arms in one record. The RH line at ≈122.04 m belongs to the Level 02 units (not in the IFC) and is not generated.
-  - 16 RV 90/30 vertical barriers, placed only where they are drawn. Continuous lines are cut at the top of the unit substructure (121.95 m). 9 are continuous, 7 are spandrel segments.
-  - 666 Magnelis ZM430 closure sheets (431 vertical side closures, 235 top closures). Each segment of the blue inverted-U outlines on the PDF is its own selectable record. They are grouped into substructure blocks of the parent unit. There is no rear sheet and no bottom sheet; the base is closed by the RH barrier.
+- **Fire Strategy layer** for Levels 01–08, generated from the PDF elevations in the legend colours read from the PDF. Elements are assigned to units by their **brick-slip substructure**, which is hung down below the main frame (for example the L01 substructure is ≈118.60–121.95 m and the L02 substructure starts at ≈122.03 m):
+  - 964 RH50-30/30 horizontal barriers – **exactly one per unit**, at the base of its substructure. Corner panels carry both arms in one record.
+  - 133 RV 90/30 vertical barriers, placed only where they are drawn and cut per unit at the top of its substructure.
+  - 5,352 Magnelis ZM430 closure sheets (vertical side closures and top closures). Each segment of the blue inverted-U outlines on the PDF is its own selectable record. They are grouped into substructure blocks of the parent unit. There is no rear sheet and no bottom sheet; the base is closed by the RH barrier.
   - Each element shows which unit it belongs to: a label in the model, the parent unit outlined with a dashed blue line, a “By parent unit” colouring in the legend, and a generated assignment diagram in the unit card.
   - The RH50 intumescent strips are part of the RH record and are not modelled as separate objects.
 - **Unit passport:** identification (Panel ID, IFC GUID, Revit ID, type, elevation, level, stage, revision), design, manufacturing, fire safety (clickable list of linked barriers), logistics and installation.
@@ -58,7 +89,8 @@ This is a concept demonstrator for **one element** of a Golden Thread process. I
 | Ajour QA checklists & photos (Lancaster 1767, labelled ILLUSTRATIVE) | Barrier / enclosure / site checklists (EXAMPLE templates), "OK (demo)" checklist states |
 
 ## 5. Discrepancies, simplifications and limitations
-- **Extent:** the IFC contains only the **Level 01 A** storey band (units ≈118.55–122.36 m AOD) around the whole perimeter. The Fire Strategy covers Levels 01–10. Only the L01 band is modelled; the upper sheets are linked as documents only.
+- **Extent:** IFC -00001 contains Level 01 A and IFC -00002 contains Levels 02–08 A. Level 08 has 93 units (partial floor / setbacks). The Fire Strategy also shows Levels 09–10, but the supplied IFC models contain no units there.
+- **Sheets per level:** Levels 01–06 use the lower sheets. Level 07 uses the lower sheets for the base line plus the upper sheets. Level 08 uses the upper sheets and the West Terrace sheet. Each sheet and level is aligned automatically to the IFC unit joints of that level. 11 Level 08 units are not covered by a drawn RH line and have no RH record.
 - **Revisions differ:** Fire Strategy P01 *For Approval* (13.07.26), Bay Study C01 *For Construction* (28.07.26), and the IFC is S1 *Suitable for Coordination* (exported 29.09.26).
 - **Sheet → façade mapping** was inferred from window counts, unit rhythm, lengths and gridlines, then aligned automatically by matching the blue outline edges to IFC unit joints. The *Data sources & assumptions* tab lists the match quality. North Sheets 1 and 3 overlap by about 7.8 m, and the RV line found on both was used as a cross-check (see `screenshots/19_…`).
 - Elevation names follow the drawing titles. The building is rotated about 37–53° from grid north.

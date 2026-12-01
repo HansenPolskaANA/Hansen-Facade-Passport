@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Hansen Façade Passport – Digbeth Building A</title>
+<link rel="icon" href="brand/hansen_emblem_tile.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="lib/app.css">
 </head>
@@ -10,18 +11,20 @@
 <div id="app">
   <header id="topbar">
     <div class="brand">
-      <div class="logo">H</div>
+      <img class="emblem" src="brand/hansen_emblem_tile.png" alt="Hansen Group">
       <div>
-        <div class="title">Hansen Façade Passport</div>
+        <div class="wordmark"><b>hansen</b>Group <span class="appname">Façade Passport</span></div>
         <div class="subtitle">Digital Façade Management &amp; Golden Thread of Information</div>
       </div>
     </div>
+    <img class="projthumb" src="brand/digbeth_street_t.jpg" alt="Digbeth">
     <div class="projinfo" id="projinfo"></div>
     <div id="kpis" class="kpis"></div>
     <div class="topactions">
       <button class="btn ghost" id="btnHelp" title="How to use / presentation script">?</button>
       <button class="btn ghost" id="btnG3" title="Evidence readiness overview">Gateway 3 evidence</button>
       <button class="btn ghost" id="btnMenu" title="Save / export / settings">⋯</button>
+      <div id="userbadge" class="userbadge" title="Account"></div>
     </div>
   </header>
   <nav id="modebar"></nav>
@@ -54,6 +57,7 @@
 <div id="lightbox" class="lightbox hidden"></div>
 <div id="menu" class="menu hidden"></div>
 <input type="file" id="fileinput" class="hidden">
+<script src="brand/emblem.js"></script>
 <script src="data/data.js"></script>
 <script src="data/model.js"></script>
 <script src="lib/app.js"></script>
